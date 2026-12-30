@@ -27,3 +27,7 @@ The popup also has a brightness slider and a switch that turns the extension off
 ## Privacy
 
 Settings are stored in your browser. The extension makes no network requests.
+
+## License
+
+[MIT](LICENSE)
