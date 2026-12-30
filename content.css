@@ -1,0 +1,25 @@
+/* Everything here is inert until content.js sets data-adm-root on <html>. */
+
+/* Shown for a moment while the page is being checked, to avoid a white flash. */
+html[data-adm-root="wait"] { background: #111 !important; }
+html[data-adm-root="wait"] > body { opacity: 0 !important; transition: none !important; }
+
+@media screen {
+  /* Invert lightness, keep hues, and soften pure black/white a little. */
+  html[data-adm-root="page"] {
+    filter: invert(1) hue-rotate(180deg) contrast(.87) brightness(var(--adm-brightness, 1)) !important;
+  }
+  html[data-adm-root="frame"] { filter: invert(1) hue-rotate(180deg) !important; }
+  html[data-adm-root="page"][data-adm-canvas] { background-color: #fff !important; }
+
+  /* A second inversion puts photos, videos and already-dark areas back to normal. */
+  html:is([data-adm-root="page"], [data-adm-root="frame"]) :is(img, video, iframe):not([data-adm]),
+  html:is([data-adm-root="page"], [data-adm-root="frame"]) [data-adm="flip"] {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+  /* Dialogs and pop-ups sit above the page, so they need the full page filter themselves. */
+  html:is([data-adm-root="page"], [data-adm-root="frame"]) [data-adm="top"] {
+    filter: invert(1) hue-rotate(180deg) contrast(.87) !important;
+  }
+  html[data-adm-root] :is(img, video, iframe, canvas):fullscreen { filter: none !important; }
+}
